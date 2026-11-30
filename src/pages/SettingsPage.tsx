@@ -44,6 +44,7 @@ import {
 import {
   getActiveSessionPin,
   refreshVaultStatus,
+  resolveUsableApiKey,
   setSessionCredentials,
   vaultStatusSignal
 } from '../state/security.signals';
@@ -94,13 +95,13 @@ export function SettingsPage() {
   };
 
   const handleTestKey = async () => {
-    const candidate = apiKeyInput.trim();
-    if (!candidate) {
-      showToast('Isi API Key dulu', 'info');
-      return;
-    }
     setApiBusy(true);
     try {
+      const candidate = apiKeyInput.trim() || (await resolveUsableApiKey()) || '';
+      if (!candidate) {
+        showToast('Isi API Key dulu', 'info');
+        return;
+      }
       const ok = await testGeminiApiKey(candidate);
       if (ok) showToast('Koneksi Gemini berhasil', 'good');
     } catch (err) {

@@ -102,7 +102,7 @@ export function HomePage({ onOpenEntry }: HomePageProps) {
 
   return (
     <div>
-      <h1 id="page-main-heading" tabIndex={-1} class="visually-hidden">
+      <h1 id="page-main-heading" tabIndex={-1} class="sr-only-heading">
         Beranda
       </h1>
 

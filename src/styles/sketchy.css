@@ -1,0 +1,373 @@
+.app-shell {
+  max-inline-size: 46rem;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  padding-block-start: 0.75rem;
+  padding-block-end: 6.25rem;
+}
+
+.sketch-card {
+  position: relative;
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-card);
+  box-shadow: 2px 3px 0 var(--ink);
+  padding: 1rem;
+}
+
+.sketch-card--taped::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -9px;
+  inset-inline-start: 50%;
+  transform: translateX(-50%) rotate(-1.8deg);
+  inline-size: 4.4rem;
+  block-size: 1.05rem;
+  background: var(--theme-tape);
+  border: 1.5px solid var(--ink);
+  border-radius: 3px;
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+.sketch-card--subtle {
+  background-color: var(--paper-subtle);
+  box-shadow: 1.5px 2px 0 var(--ink);
+}
+
+.sketch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--font-hand);
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--ink);
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-btn);
+  box-shadow: 2px 3px 0 var(--ink);
+  padding: 0.5rem 0.95rem;
+  min-block-size: 44px;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.15s ease;
+}
+
+@media (pointer: coarse) {
+  .sketch-btn {
+    min-block-size: 48px;
+  }
+}
+
+.sketch-btn:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+.sketch-btn:active:not(:disabled) {
+  transform: translate(1px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.sketch-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.sketch-btn--yellow { background-color: var(--stabilo-yellow); }
+.sketch-btn--mint { background-color: var(--stabilo-mint); }
+.sketch-btn--peach { background-color: var(--stabilo-peach); }
+.sketch-btn--coral { background-color: var(--stabilo-coral); }
+.sketch-btn--sky { background-color: var(--stabilo-sky); }
+.sketch-btn--lavender { background-color: var(--stabilo-lavender); }
+
+.sketch-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 42px;
+  block-size: 42px;
+  background-color: var(--paper-card);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-pill);
+  box-shadow: 1.5px 2px 0 var(--ink);
+  cursor: pointer;
+}
+
+.stabilo-mark {
+  background: linear-gradient(
+    104deg,
+    transparent 0.8%,
+    var(--mark-color, var(--stabilo-yellow)) 2.2%,
+    var(--mark-color, var(--stabilo-yellow)) 96.5%,
+    transparent 98.5%
+  );
+  padding-inline: 0.35rem;
+  border-radius: 6px 3px 7px 3px;
+}
+
+.stabilo-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.18rem 0.6rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-sketch-pill);
+  background-color: var(--paper-card);
+}
+
+.stabilo-bg-yellow { background-color: var(--stabilo-yellow); }
+.stabilo-bg-mint { background-color: var(--stabilo-mint); }
+.stabilo-bg-peach { background-color: var(--stabilo-peach); }
+.stabilo-bg-coral { background-color: var(--stabilo-coral); }
+.stabilo-bg-lavender { background-color: var(--stabilo-lavender); }
+.stabilo-bg-sky { background-color: var(--stabilo-sky); }
+
+/* Form fields */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-block-end: 0.9rem;
+}
+
+.field-label {
+  font-family: var(--font-hand);
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.field-hint {
+  font-size: 0.78rem;
+  color: var(--ink-muted);
+}
+
+.sketch-input,
+.sketch-select,
+.sketch-textarea {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  color: var(--ink);
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-btn);
+  padding: 0.6rem 0.8rem;
+  min-block-size: 46px;
+  inline-size: 100%;
+}
+
+.error-msg {
+  display: none;
+  color: var(--danger-ink);
+  background-color: var(--danger-bg);
+  border: 1.5px solid var(--danger-ink);
+  border-radius: 10px;
+  padding: 0.3rem 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  margin-block-start: 0.2rem;
+}
+
+:is(.sketch-input, .sketch-select, .sketch-textarea):is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger-ink);
+  background-color: var(--danger-bg);
+}
+
+:is(.sketch-input, .sketch-select, .sketch-textarea):is(:user-invalid, .user-invalid-fallback) + .error-msg {
+  display: block;
+}
+
+/* Native Dialog */
+.sketch-dialog {
+  inline-size: min(92dvw, 31rem);
+  max-block-size: 88dvh;
+  margin: auto;
+  padding: 1.15rem;
+  color: var(--ink);
+  background-color: var(--paper-bg);
+  border: 2.5px solid var(--ink);
+  border-radius: 26px 12px 24px 14px / 14px 24px 12px 26px;
+  box-shadow: 5px 6px 0 var(--ink);
+  overflow-y: auto;
+}
+
+.sketch-dialog::backdrop {
+  background-color: rgba(43, 42, 39, 0.42);
+  backdrop-filter: blur(2px);
+}
+
+/* Popover + Polyfill rules */
+.sketch-popover {
+  margin: auto;
+  inline-size: min(90dvw, 23rem);
+  padding: 0.95rem;
+  color: var(--ink);
+  background-color: var(--paper-card);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-btn);
+  box-shadow: 4px 5px 0 var(--ink);
+}
+
+[popover]:is(:popover-open, .\:popover-open) {
+  display: block;
+}
+
+@supports not selector(:popover-open) {
+  [popover]:not(.\:popover-open) {
+    display: none;
+  }
+}
+
+/* Bottom Compact Icon-Centric Dock (<12% viewport height) */
+.icon-dock {
+  position: fixed;
+  inset-inline: 0;
+  inset-block-end: 0.65rem;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  transition: transform 0.24s ease;
+}
+
+.icon-dock__bar {
+  pointer-events: auto;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.65rem;
+  max-block-size: 11dvh;
+  background-color: var(--paper-card);
+  border: 2.5px solid var(--ink);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  box-shadow: 3px 4px 0 var(--ink);
+}
+
+@container scroll-state((scrolled: bottom) and (scrollable: top)) {
+  .icon-dock {
+    transform: translateY(130%);
+  }
+}
+
+.icon-dock.is-hidden:not(:focus-within) {
+  transform: translateY(130%);
+}
+
+.icon-dock:focus-within {
+  transform: none;
+}
+
+.dock-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.1rem;
+  min-inline-size: 3.6rem;
+  padding: 0.3rem 0.5rem;
+  background: transparent;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sketch-pill);
+  color: var(--ink-muted);
+  font-family: var(--font-hand);
+  font-size: 0.85rem;
+  cursor: pointer;
+}
+
+.dock-item[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 700;
+  background-color: var(--theme-accent);
+  border-color: var(--ink);
+  box-shadow: 1px 2px 0 var(--ink);
+}
+
+.dock-fab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3.15rem;
+  block-size: 3.15rem;
+  margin-inline: 0.25rem;
+  background-color: var(--theme-accent);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 52% 48% 46% 54% / 49% 53% 47% 51%;
+  box-shadow: 2px 3px 0 var(--ink);
+  cursor: pointer;
+  transition: transform 0.14s ease, background-color 0.2s ease;
+}
+
+.dock-fab:hover {
+  transform: scale(1.05) rotate(-3deg);
+}
+
+/* Horizontal Wallet Carousel */
+.wallet-carousel {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  padding-block: 0.25rem 0.55rem;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
+}
+
+.wallet-card {
+  scroll-snap-align: start;
+  flex: 0 0 auto;
+  inline-size: 11.5rem;
+  padding: 0.8rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: 22px 10px 20px 12px / 11px 21px 10px 22px;
+  box-shadow: 2px 3px 0 var(--ink);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.45rem;
+}
+
+/* Sketchy Single-Input PIN Dots */
+.pin-dots-preview {
+  display: flex;
+  gap: 0.55rem;
+  justify-content: center;
+  margin-block: 0.45rem;
+  pointer-events: none;
+}
+
+.pin-dot {
+  inline-size: 1.1rem;
+  block-size: 1.1rem;
+  border: 2px solid var(--ink);
+  border-radius: 54% 46% 49% 51% / 47% 53% 48% 52%;
+  background-color: transparent;
+  transition: background-color 0.12s ease, transform 0.12s ease;
+}
+
+.pin-dot--filled {
+  background-color: var(--ink);
+  transform: scale(1.08);
+}
+
+/* Toast banner non-blocking */
+.sketch-toast {
+  position: fixed;
+  inset-block-start: 0.85rem;
+  inset-inline: 1rem;
+  max-inline-size: 26rem;
+  margin-inline: auto;
+  z-index: 60;
+  padding: 0.55rem 0.9rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-sketch-pill);
+  box-shadow: 2px 3px 0 var(--ink);
+  font-size: 0.875rem;
+  font-weight: 600;
+}

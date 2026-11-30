@@ -1,0 +1,181 @@
+:root,
+:root[data-sketch-theme="cat"] {
+  --paper-bg: #FCF8EE;
+  --paper-card: #FFFDF8;
+  --paper-subtle: #F5EEDF;
+  --paper-ruled: #E6DCC5;
+
+  --ink: #2B2620;
+  --ink-muted: #695E50;
+  --ink-faint: #968977;
+
+  --theme-accent: #FDE047;
+  --theme-secondary: #FED7AA;
+  --theme-tape: repeating-linear-gradient(
+    -45deg,
+    rgba(253, 224, 71, 0.78) 0px,
+    rgba(253, 224, 71, 0.78) 6px,
+    rgba(254, 215, 170, 0.78) 6px,
+    rgba(254, 215, 170, 0.78) 12px
+  );
+  /* Subtle paw-print & yarn stationery pattern */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23B8A990' fill-opacity='0.22'%3E%3Cellipse cx='28' cy='32' rx='4.5' ry='3.6'/%3E%3Ccircle cx='22' cy='25' r='2'/%3E%3Ccircle cx='26.5' cy='23' r='2'/%3E%3Ccircle cx='31.5' cy='23.5' r='2'/%3E%3Ccircle cx='35' cy='26.5' r='1.9'/%3E%3Cellipse cx='88' cy='86' rx='4.5' ry='3.6' transform='rotate(-18 88 86)'/%3E%3Ccircle cx='81' cy='81' r='1.9'/%3E%3Ccircle cx='85' cy='78' r='2'/%3E%3Ccircle cx='90' cy='77.5' r='2'/%3E%3Ccircle cx='94' cy='80' r='1.9'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-sketch-theme="forest"] {
+  --paper-bg: #EFF6EE;
+  --paper-card: #FAFDFA;
+  --paper-subtle: #E1EDE0;
+  --paper-ruled: #C5DBC3;
+
+  --ink: #1B2D20;
+  --ink-muted: #45604C;
+  --ink-faint: #708D77;
+
+  --theme-accent: #86EFAC;
+  --theme-secondary: #FEF08A;
+  --theme-tape: repeating-linear-gradient(
+    -45deg,
+    rgba(134, 239, 172, 0.75) 0px,
+    rgba(134, 239, 172, 0.75) 7px,
+    rgba(220, 252, 231, 0.85) 7px,
+    rgba(220, 252, 231, 0.85) 14px
+  );
+  /* Subtle botanical leaf & sprout stationery pattern */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%236B9071' stroke-opacity='0.22' stroke-width='1.5' fill='none' stroke-linecap='round'%3E%3Cpath d='M22 34 C22 22 34 18 38 22 C36 32 28 35 22 34 Z'/%3E%3Cpath d='M22 34 L33 25'/%3E%3Cpath d='M92 88 C92 78 80 74 76 78 C78 87 85 90 92 88 Z'/%3E%3Cpath d='M92 88 L82 80'/%3E%3Ccircle cx='84' cy='28' r='1.8' fill='%236B9071' fill-opacity='0.2'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-sketch-theme="ocean"] {
+  --paper-bg: #EEF6FC;
+  --paper-card: #FAFCFF;
+  --paper-subtle: #DFECF7;
+  --paper-ruled: #C2D8EC;
+
+  --ink: #17253B;
+  --ink-muted: #425673;
+  --ink-faint: #6F85A3;
+
+  --theme-accent: #7DD3FC;
+  --theme-secondary: #A5F3FC;
+  --theme-tape: repeating-linear-gradient(
+    -45deg,
+    rgba(125, 211, 252, 0.75) 0px,
+    rgba(125, 211, 252, 0.75) 7px,
+    rgba(224, 242, 254, 0.88) 7px,
+    rgba(224, 242, 254, 0.88) 14px
+  );
+  /* Subtle ocean waves & bubbles stationery pattern */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%235B86B0' stroke-opacity='0.22' stroke-width='1.5' fill='none' stroke-linecap='round'%3E%3Cpath d='M16 30 Q23 25 30 30 T44 30'/%3E%3Ccircle cx='88' cy='28' r='3.5'/%3E%3Ccircle cx='95' cy='22' r='1.8'/%3E%3Cpath d='M72 88 Q79 83 86 88 T100 88'/%3E%3Ccircle cx='28' cy='84' r='2.5'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root[data-sketch-theme="fox"] {
+  --paper-bg: #FBF3EC;
+  --paper-card: #FFFCFA;
+  --paper-subtle: #F3E4D8;
+  --paper-ruled: #E2CBB9;
+
+  --ink: #2D1F18;
+  --ink-muted: #6B4F42;
+  --ink-faint: #987A6C;
+
+  --theme-accent: #FDBA74;
+  --theme-secondary: #E9D5FF;
+  --theme-tape: repeating-linear-gradient(
+    -45deg,
+    rgba(253, 186, 116, 0.78) 0px,
+    rgba(253, 186, 116, 0.78) 6px,
+    rgba(233, 213, 255, 0.78) 6px,
+    rgba(233, 213, 255, 0.78) 12px
+  );
+  /* Subtle woodland stars & pine tree stationery pattern */
+  --theme-pattern: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg stroke='%23A4755B' stroke-opacity='0.23' stroke-width='1.5' fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M26 18 L28 24 L34 26 L28 28 L26 34 L24 28 L18 26 L24 24 Z'/%3E%3Cpath d='M88 74 L81 86 H95 Z M88 82 L79 94 H97 Z M88 94 V99'/%3E%3Ccircle cx='84' cy='26' r='1.8'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+:root {
+  --stabilo-yellow: #FEF08A;
+  --stabilo-mint: #BBF7D0;
+  --stabilo-peach: #FED7AA;
+  --stabilo-coral: #FECDD3;
+  --stabilo-lavender: #E9D5FF;
+  --stabilo-sky: #BAE6FD;
+
+  --danger-ink: #991B1B;
+  --danger-bg: #FEE2E2;
+  --success-ink: #166534;
+
+  --font-hand: 'Patrick Hand', 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', cursive, sans-serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --radius-sketch-card: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  --radius-sketch-btn: 22px 8px 20px 9px / 9px 20px 8px 22px;
+  --radius-sketch-pill: 18px 6px 16px 7px / 7px 15px 6px 18px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  container-type: scroll-state;
+  background-color: var(--paper-bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-text-size-adjust: 100%;
+  transition: background-color 0.24s ease, color 0.24s ease;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--paper-bg);
+  background-image:
+    var(--theme-pattern),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 31px,
+      color-mix(in srgb, var(--paper-ruled) 52%, transparent) 31px,
+      color-mix(in srgb, var(--paper-ruled) 52%, transparent) 32px
+    );
+  color: var(--ink);
+}
+
+h1,
+h2,
+h3,
+.hand-title {
+  font-family: var(--font-hand);
+  letter-spacing: 0.015em;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+:focus-visible {
+  outline: 3px dashed var(--ink);
+  outline-offset: 3px;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+[inert],
+[inert] * {
+  opacity: 0.5;
+  user-select: none;
+}

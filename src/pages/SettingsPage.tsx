@@ -2,8 +2,10 @@ import { useId, useState } from 'preact/hooks';
 import {
   Check,
   Cloud,
+  Copy,
   Download,
   ExternalLink,
+  HelpCircle,
   KeyRound,
   Palette,
   RefreshCw,
@@ -51,6 +53,12 @@ import {
 import { activeThemeSignal, applySketchTheme, SKETCH_THEMES } from '../styles/themes';
 import { PinPadField } from '../components/security/PinPadField';
 import { ThemeMascotDoodle } from '../components/sketchy/ThemeDoodles';
+
+function extractSpreadsheetId(raw: string): string {
+  const trimmed = raw.trim();
+  const match = trimmed.match(/\/spreadsheets\/d\/([a-zA-Z0-9-_]+)/);
+  return match ? match[1] : trimmed;
+}
 
 export function SettingsPage() {
   const vault = vaultStatusSignal.value;
@@ -182,10 +190,14 @@ export function SettingsPage() {
     }
     setSyncBusy(true);
     try {
-      await saveSyncConfig({ clientId: clientId.trim(), spreadsheetId: spreadsheetId.trim() || undefined });
+      const normalizedSheetId = extractSpreadsheetId(spreadsheetId);
+      if (normalizedSheetId !== spreadsheetId) {
+        setSpreadsheetId(normalizedSheetId);
+      }
+      await saveSyncConfig({ clientId: clientId.trim(), spreadsheetId: normalizedSheetId || undefined });
       const token = await requestGoogleSheetsAccessToken(clientId.trim());
 
-      let targetSheetId = spreadsheetId.trim();
+      let targetSheetId = normalizedSheetId;
       if (!targetSheetId) {
         const created = await createCoretUangSpreadsheet(token);
         targetSheetId = created.spreadsheetId;
@@ -406,7 +418,7 @@ export function SettingsPage() {
 
         <div class="field-group">
           <label for={sheetIdInputId} class="field-label">
-            Spreadsheet ID
+            Spreadsheet ID (Opsional)
           </label>
           <input
             id={sheetIdInputId}
@@ -416,12 +428,12 @@ export function SettingsPage() {
             spellcheck={false}
             value={spreadsheetId}
             onInput={(e) => setSpreadsheetId(e.currentTarget.value)}
-            placeholder="Otomatis jika kosong"
+            placeholder="Kosongkan untuk buat baru, atau tempel link Sheet"
             class="sketch-input"
           />
         </div>
 
-        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBlockEnd: '0.75rem' }}>
           <button
             type="button"
             class="sketch-btn sketch-btn--sky"
@@ -429,7 +441,7 @@ export function SettingsPage() {
             onClick={() => void handleGoogleSync()}
           >
             <RefreshCw size={16} aria-hidden="true" />
-            <span>{syncBusy ? '…' : 'Sinkronkan'}</span>
+            <span>{syncBusy ? '…' : spreadsheetId.trim() ? 'Sinkronkan' : 'Buat Sheet & Sinkronkan'}</span>
           </button>
 
           {syncCfg.spreadsheetUrl && (
@@ -445,6 +457,103 @@ export function SettingsPage() {
             </a>
           )}
         </div>
+
+        <details
+          class="sketch-card sketch-card--subtle"
+          style={{ padding: '0.65rem 0.8rem', fontSize: '0.82rem' }}
+        >
+          <summary
+            style={{
+              cursor: 'pointer',
+              fontWeight: 700,
+              fontFamily: 'var(--font-hand)',
+              fontSize: '1.05rem',
+              display: 'flex',
+              alignItems: 'center',
+              gap: '0.35rem'
+            }}
+          >
+            <HelpCircle size={16} aria-hidden="true" />
+            <span>Panduan Client ID &amp; Spreadsheet ID</span>
+          </summary>
+
+          <div style={{ marginBlockStart: '0.6rem', display: 'flex', flexDirection: 'column', gap: '0.65rem', lineHeight: 1.5 }}>
+            <div>
+              <strong>A. Cara dapat Google Client ID (cukup sekali):</strong>
+              <ol style={{ paddingInlineStart: '1.2rem', marginBlock: '0.3rem 0' }}>
+                <li>
+                  Buka{' '}
+                  <a
+                    href="https://console.cloud.google.com/apis/library/sheets.googleapis.com"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--ink)', fontWeight: 600 }}
+                  >
+                    Google Sheets API
+                  </a>
+                  {' '}(buat Project baru jika belum ada, lalu klik <strong>Enable</strong>).
+                </li>
+                <li>
+                  Di menu <strong>OAuth consent screen</strong>, pilih <em>External</em>, isi nama aplikasi bebas, lalu tambahkan email Google-mu sendiri di bagian <strong>Test users</strong>.
+                </li>
+                <li>
+                  Buka menu{' '}
+                  <a
+                    href="https://console.cloud.google.com/apis/credentials"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: 'var(--ink)', fontWeight: 600 }}
+                  >
+                    Credentials
+                  </a>
+                  {' '}→ <strong>Create Credentials</strong> → <strong>OAuth client ID</strong> → pilih tipe <strong>Web application</strong>.
+                </li>
+                <li>
+                  Pada bagian <strong>Authorized JavaScript origins</strong>, klik <em>Add URI</em> lalu tempelkan URL ini (tanpa garis miring di akhir):
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', marginBlockStart: '0.3rem', flexWrap: 'wrap' }}>
+                    <code
+                      style={{
+                        background: 'var(--paper-card)',
+                        border: '1.5px solid var(--ink)',
+                        borderRadius: '8px',
+                        padding: '0.2rem 0.5rem',
+                        fontSize: '0.78rem'
+                      }}
+                    >
+                      {typeof window !== 'undefined' ? window.location.origin : 'https://coretuang.vercel.app'}
+                    </code>
+                    <button
+                      type="button"
+                      class="stabilo-badge stabilo-bg-yellow"
+                      style={{ cursor: 'pointer' }}
+                      onClick={() => {
+                        void navigator.clipboard?.writeText(window.location.origin);
+                        showToast('URL disalin', 'good');
+                      }}
+                    >
+                      <Copy size={12} aria-hidden="true" /> Salin
+                    </button>
+                  </div>
+                </li>
+                <li>
+                  Klik <strong>Create</strong>, lalu salin kode <code>...apps.googleusercontent.com</code> ke kolom <strong>Client ID</strong> di atas.
+                </li>
+              </ol>
+            </div>
+
+            <div>
+              <strong>B. Cara isi Spreadsheet ID:</strong>
+              <ul style={{ paddingInlineStart: '1.2rem', marginBlock: '0.25rem 0 0 0' }}>
+                <li>
+                  <strong>Belum punya Sheet?</strong> Biarkan kosong saja! Saat klik <strong>Buat Sheet &amp; Sinkronkan</strong>, aplikasi otomatis membuatkan file <em>Buku Kas CoretUang</em> di Google Drive-mu.
+                </li>
+                <li>
+                  <strong>Mau sambung dari perangkat lain (HP ↔ Laptop)?</strong> Tempel langsung link Google Sheet tersebut (atau kode di antara <code>/d/</code> dan <code>/edit</code>) ke kolom <strong>Spreadsheet ID</strong>.
+                </li>
+              </ul>
+            </div>
+          </div>
+        </details>
       </section>
 
       {/* 4. Offline Local Export / Import */}

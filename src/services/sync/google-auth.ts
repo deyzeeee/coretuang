@@ -1,5 +1,5 @@
 const GIS_SCRIPT_SRC = 'https://accounts.google.com/gsi/client';
-const SHEETS_FILE_SCOPE = 'https://www.googleapis.com/auth/spreadsheets.file';
+const SHEETS_FILE_SCOPE = 'https://www.googleapis.com/auth/drive.file';
 
 interface GisTokenResponse {
   access_token?: string;

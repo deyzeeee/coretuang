@@ -24,7 +24,7 @@ Aplikasi **Progressive Web App (PWA)** pencatat keuangan pribadi bergaya **buku 
   - **Scan Foto Struk / Bukti Bayar**: Kompresi gambar otomatis ke WebP ringan di browser sebelum diekstrak menjadi draf transaksi.
   - **Ringkasan Insight Bulanan**: Analisis arus kas, perbandingan porsi kategori, dan progres amplop anggaran.
 - **Keamanan Brankas Lokal & PIN 4–6 Digit**: Kunci API Gemini dienkripsi di browser menggunakan **Web Crypto API (`AES-GCM` 256-bit)** dengan opsi proteksi **PIN Lokal (`PBKDF2` 210.000 iterasi SHA-256)** dan kunci layar saat aplikasi dibuka.
-- **Sinkronisasi Opsional ke Google Sheets & Cadangan 1-Klik**: Hubungkan langsung ke Google Drive pribadi (`spreadsheets.file` scope) tanpa perantara server database, atau ekspor/impor ke **CSV (Excel)** & **JSON** kapan saja.
+- **Sinkronisasi Opsional ke Google Sheets & Cadangan 1-Klik**: Hubungkan langsung ke Google Drive pribadi (`drive.file` scope) tanpa perantara server database, atau ekspor/impor ke **CSV (Excel)** & **JSON** kapan saja.
 
 ---
 
